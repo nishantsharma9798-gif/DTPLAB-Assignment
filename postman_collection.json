@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Document AI Backend",
+    "description": "Upload a document, extract its text, get an LLM-generated structured summary.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "document_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Upload Document",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": [] }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/documents/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "documents", ""]
+        },
+        "description": "Upload a PDF, DOCX, or TXT file. Select a real file for the 'file' form field before sending."
+      }
+    },
+    {
+      "name": "List Documents",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/documents/?page=1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "documents", ""],
+          "query": [{ "key": "page", "value": "1" }]
+        }
+      }
+    },
+    {
+      "name": "Get Document Detail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/documents/{{document_id}}/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "documents", "{{document_id}}", ""]
+        }
+      }
+    }
+  ]
+}
